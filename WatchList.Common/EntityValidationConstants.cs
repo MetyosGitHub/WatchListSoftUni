@@ -15,17 +15,23 @@
             public const int DurationMinValue = 1;
             public const int DurationMaxValue = 1000;
         }
-
         public static class Genre
         {
             public const int NameMinLength = 2;
             public const int NameMaxLength = 30;
         }
-
         public static class Director
         {
             public const int NameMinLength = 2;
             public const int NameMaxLength = 747;
+        }
+        public static class Review
+        {
+            public const int ContentMinLength = 10;
+            public const int ContentMaxLength = 5000;
+
+            public const int RatingMinValue = 1;
+            public const int RatingMaxValue = 10;
         }
     }
 }
