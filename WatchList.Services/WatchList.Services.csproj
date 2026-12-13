@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WatchList.Data\WatchList.Data.csproj" />
+    <ProjectReference Include="..\WatchList.Web.ViewModels\WatchList.Web.ViewModels.csproj" />
+  </ItemGroup>
+
+</Project>
