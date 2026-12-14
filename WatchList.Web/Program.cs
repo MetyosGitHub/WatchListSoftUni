@@ -1,3 +1,6 @@
+using Microsoft.EntityFrameworkCore;
+using WatchList.Data;
+
 namespace WatchList.Web;
 
 public class Program
@@ -5,6 +8,12 @@ public class Program
     public static void Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
+
+        string connectionString = builder.Configuration
+            .GetConnectionString("DefaultConnection")!;
+
+        builder.Services.AddDbContext<WatchListDbContext>(options =>
+            options.UseSqlServer(connectionString));
 
         // Add services to the container.
         builder.Services.AddControllersWithViews();
