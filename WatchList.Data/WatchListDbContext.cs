@@ -43,6 +43,8 @@ namespace WatchList.Data
                 .WithMany(d => d.Movies)
                 .HasForeignKey(m => m.DirectorId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(WatchListDbContext).Assembly);
         }
     }
 }

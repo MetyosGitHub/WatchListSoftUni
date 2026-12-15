@@ -236,6 +236,48 @@ namespace WatchList.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Directors");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Christopher Nolan"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Quentin Tarantino"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Martin Scorsese"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Steven Spielberg"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "David Fincher"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "James Cameron"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "Peter Jackson"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "Ridley Scott"
+                        });
                 });
 
             modelBuilder.Entity("WatchList.Data.Models.Genre", b =>
@@ -254,6 +296,53 @@ namespace WatchList.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Genres");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Action"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Adventure"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Comedy"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Drama"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Sci-Fi"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Thriller"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "Horror"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "Fantasy"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "Romance"
+                        });
                 });
 
             modelBuilder.Entity("WatchList.Data.Models.Movie", b =>
@@ -293,6 +382,158 @@ namespace WatchList.Data.Migrations
                     b.HasIndex("DirectorId");
 
                     b.ToTable("Movies");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Description = "A team of explorers travels through a wormhole in search of a new home for humanity.",
+                            DirectorId = 1,
+                            Duration = 169,
+                            ImageUrl = "/images/movies/interstellar.jpg",
+                            ReleaseYear = 2014,
+                            Title = "Interstellar"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Description = "A skilled thief enters people's dreams to steal secrets and plant an idea.",
+                            DirectorId = 1,
+                            Duration = 148,
+                            ImageUrl = "/images/movies/inception.jpg",
+                            ReleaseYear = 2010,
+                            Title = "Inception"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Description = "Batman faces the Joker, a criminal mastermind who brings chaos to Gotham City.",
+                            DirectorId = 1,
+                            Duration = 152,
+                            ImageUrl = "/images/movies/the-dark-knight.jpg",
+                            ReleaseYear = 2008,
+                            Title = "The Dark Knight"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Description = "The story of the physicist who led the development of the first atomic bomb.",
+                            DirectorId = 1,
+                            Duration = 180,
+                            ImageUrl = "/images/movies/oppenheimer.jpg",
+                            ReleaseYear = 2023,
+                            Title = "Oppenheimer"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Description = "The lives of several criminals intertwine through a series of unexpected events.",
+                            DirectorId = 2,
+                            Duration = 154,
+                            ImageUrl = "/images/movies/pulp-fiction.jpg",
+                            ReleaseYear = 1994,
+                            Title = "Pulp Fiction"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Description = "A freed slave joins a bounty hunter on a mission to rescue his wife.",
+                            DirectorId = 2,
+                            Duration = 165,
+                            ImageUrl = "/images/movies/django-unchained.jpg",
+                            ReleaseYear = 2012,
+                            Title = "Django Unchained"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Description = "A detective investigates a disappearance at an isolated psychiatric hospital.",
+                            DirectorId = 3,
+                            Duration = 138,
+                            ImageUrl = "/images/movies/shutter-island.jpg",
+                            ReleaseYear = 2010,
+                            Title = "Shutter Island"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Description = "An ambitious stockbroker builds an empire driven by wealth, excess and corruption.",
+                            DirectorId = 3,
+                            Duration = 180,
+                            ImageUrl = "/images/movies/the-wolf-of-wall-street.jpg",
+                            ReleaseYear = 2013,
+                            Title = "The Wolf of Wall Street"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Description = "Visitors to a revolutionary theme park struggle to survive when dinosaurs escape.",
+                            DirectorId = 4,
+                            Duration = 127,
+                            ImageUrl = "/images/movies/jurassic-park.jpg",
+                            ReleaseYear = 1993,
+                            Title = "Jurassic Park"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Description = "An unhappy office worker forms an underground fight club with a mysterious stranger.",
+                            DirectorId = 5,
+                            Duration = 139,
+                            ImageUrl = "/images/movies/fight-club.jpg",
+                            ReleaseYear = 1999,
+                            Title = "Fight Club"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Description = "A former marine becomes involved in the struggle for the future of an alien world.",
+                            DirectorId = 6,
+                            Duration = 162,
+                            ImageUrl = "/images/movies/avatar.jpg",
+                            ReleaseYear = 2009,
+                            Title = "Avatar"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Description = "Two passengers from different social classes fall in love aboard the Titanic.",
+                            DirectorId = 6,
+                            Duration = 194,
+                            ImageUrl = "/images/movies/titanic.jpg",
+                            ReleaseYear = 1997,
+                            Title = "Titanic"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Description = "A young hobbit begins a dangerous journey to destroy a powerful ancient ring.",
+                            DirectorId = 7,
+                            Duration = 178,
+                            ImageUrl = "/images/movies/the-fellowship-of-the-ring.jpg",
+                            ReleaseYear = 2001,
+                            Title = "The Lord of the Rings: The Fellowship of the Ring"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Description = "A betrayed Roman general becomes a gladiator and seeks revenge against the emperor.",
+                            DirectorId = 8,
+                            Duration = 155,
+                            ImageUrl = "/images/movies/gladiator.jpg",
+                            ReleaseYear = 2000,
+                            Title = "Gladiator"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Description = "The crew of a commercial spaceship encounters a deadly extraterrestrial creature.",
+                            DirectorId = 8,
+                            Duration = 117,
+                            ImageUrl = "/images/movies/alien.jpg",
+                            ReleaseYear = 1979,
+                            Title = "Alien"
+                        });
                 });
 
             modelBuilder.Entity("WatchList.Data.Models.MovieGenre", b =>
@@ -308,6 +549,183 @@ namespace WatchList.Data.Migrations
                     b.HasIndex("GenreId");
 
                     b.ToTable("MovieGenres");
+
+                    b.HasData(
+                        new
+                        {
+                            MovieId = 1,
+                            GenreId = 2
+                        },
+                        new
+                        {
+                            MovieId = 1,
+                            GenreId = 4
+                        },
+                        new
+                        {
+                            MovieId = 1,
+                            GenreId = 5
+                        },
+                        new
+                        {
+                            MovieId = 2,
+                            GenreId = 1
+                        },
+                        new
+                        {
+                            MovieId = 2,
+                            GenreId = 5
+                        },
+                        new
+                        {
+                            MovieId = 2,
+                            GenreId = 6
+                        },
+                        new
+                        {
+                            MovieId = 3,
+                            GenreId = 1
+                        },
+                        new
+                        {
+                            MovieId = 3,
+                            GenreId = 4
+                        },
+                        new
+                        {
+                            MovieId = 3,
+                            GenreId = 6
+                        },
+                        new
+                        {
+                            MovieId = 4,
+                            GenreId = 4
+                        },
+                        new
+                        {
+                            MovieId = 5,
+                            GenreId = 4
+                        },
+                        new
+                        {
+                            MovieId = 5,
+                            GenreId = 6
+                        },
+                        new
+                        {
+                            MovieId = 6,
+                            GenreId = 4
+                        },
+                        new
+                        {
+                            MovieId = 7,
+                            GenreId = 4
+                        },
+                        new
+                        {
+                            MovieId = 7,
+                            GenreId = 6
+                        },
+                        new
+                        {
+                            MovieId = 8,
+                            GenreId = 3
+                        },
+                        new
+                        {
+                            MovieId = 8,
+                            GenreId = 4
+                        },
+                        new
+                        {
+                            MovieId = 9,
+                            GenreId = 2
+                        },
+                        new
+                        {
+                            MovieId = 9,
+                            GenreId = 5
+                        },
+                        new
+                        {
+                            MovieId = 9,
+                            GenreId = 6
+                        },
+                        new
+                        {
+                            MovieId = 10,
+                            GenreId = 4
+                        },
+                        new
+                        {
+                            MovieId = 11,
+                            GenreId = 1
+                        },
+                        new
+                        {
+                            MovieId = 11,
+                            GenreId = 2
+                        },
+                        new
+                        {
+                            MovieId = 11,
+                            GenreId = 5
+                        },
+                        new
+                        {
+                            MovieId = 11,
+                            GenreId = 8
+                        },
+                        new
+                        {
+                            MovieId = 12,
+                            GenreId = 4
+                        },
+                        new
+                        {
+                            MovieId = 12,
+                            GenreId = 9
+                        },
+                        new
+                        {
+                            MovieId = 13,
+                            GenreId = 2
+                        },
+                        new
+                        {
+                            MovieId = 13,
+                            GenreId = 8
+                        },
+                        new
+                        {
+                            MovieId = 13,
+                            GenreId = 1
+                        },
+                        new
+                        {
+                            MovieId = 14,
+                            GenreId = 1
+                        },
+                        new
+                        {
+                            MovieId = 14,
+                            GenreId = 2
+                        },
+                        new
+                        {
+                            MovieId = 14,
+                            GenreId = 4
+                        },
+                        new
+                        {
+                            MovieId = 15,
+                            GenreId = 5
+                        },
+                        new
+                        {
+                            MovieId = 15,
+                            GenreId = 7
+                        });
                 });
 
             modelBuilder.Entity("WatchList.Data.Models.Review", b =>
