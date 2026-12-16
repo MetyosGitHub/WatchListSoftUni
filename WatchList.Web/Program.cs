@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using WatchList.Data;
+using Microsoft.AspNetCore.Identity;
+using WatchList.Data.Models;
 
 namespace WatchList.Web;
 
@@ -15,8 +17,23 @@ public class Program
         builder.Services.AddDbContext<WatchListDbContext>(options =>
             options.UseSqlServer(connectionString));
 
+        builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
+        {
+            options.SignIn.RequireConfirmedAccount = false;
+
+            options.Password.RequireDigit = true;
+            options.Password.RequireLowercase = true;
+            options.Password.RequireUppercase = true;
+            options.Password.RequireNonAlphanumeric = false;
+            options.Password.RequiredLength = 6;
+        })
+        .AddRoles<IdentityRole>()
+        .AddEntityFrameworkStores<WatchListDbContext>();
+
         // Add services to the container.
         builder.Services.AddControllersWithViews();
+
+        builder.Services.AddRazorPages();
 
         var app = builder.Build();
 
@@ -34,10 +51,13 @@ public class Program
         app.UseRouting();
 
         app.UseAuthorization();
+        app.UseAuthentication();
 
         app.MapControllerRoute(
             name: "default",
             pattern: "{controller=Home}/{action=Index}/{id?}");
+
+        app.MapRazorPages();
 
         app.Run();
     }
