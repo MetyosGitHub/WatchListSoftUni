@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using WatchList.Data;
 using Microsoft.AspNetCore.Identity;
 using WatchList.Data.Models;
+using WatchList.Services.Interfaces;
+using WatchList.Services.Implementations;
 
 namespace WatchList.Web;
 
@@ -34,6 +36,7 @@ public class Program
         builder.Services.AddControllersWithViews();
 
         builder.Services.AddRazorPages();
+        builder.Services.AddScoped<IMovieService, MovieService>();
 
         var app = builder.Build();
 
