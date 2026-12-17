@@ -37,6 +37,7 @@ public class Program
 
         builder.Services.AddRazorPages();
         builder.Services.AddScoped<IMovieService, MovieService>();
+        builder.Services.AddScoped<IWatchlistService, WatchlistService>();
 
         var app = builder.Build();
 
