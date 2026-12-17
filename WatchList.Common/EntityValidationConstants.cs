@@ -33,5 +33,10 @@
             public const int RatingMinValue = 1;
             public const int RatingMaxValue = 10;
         }
+        public static class ApplicationUser
+        {
+            public const int DisplayNameMinLength = 3;
+            public const int DisplayNameMaxLength = 30;
+        }
     }
 }

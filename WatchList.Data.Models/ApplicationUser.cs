@@ -1,4 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
+using System.ComponentModel.DataAnnotations;
+using static WatchList.Common.EntityValidationConstants.ApplicationUser;
 
 namespace WatchList.Data.Models
 {
@@ -9,5 +11,8 @@ namespace WatchList.Data.Models
 
         public ICollection<WatchlistItem> WatchlistItems { get; set; }
             = new List<WatchlistItem>();
+
+        [MaxLength(DisplayNameMaxLength)]
+        public string? DisplayName { get; set; }
     }
 }

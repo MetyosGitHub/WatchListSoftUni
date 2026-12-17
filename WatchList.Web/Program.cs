@@ -39,6 +39,7 @@ public class Program
         builder.Services.AddScoped<IMovieService, MovieService>();
         builder.Services.AddScoped<IWatchlistService, WatchlistService>();
         builder.Services.AddScoped<IReviewService, ReviewService>();
+        builder.Services.AddScoped<IProfileService, ProfileService>();
 
         var app = builder.Build();
 

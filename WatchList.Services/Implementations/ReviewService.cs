@@ -26,7 +26,7 @@ namespace WatchList.Services.Implementations
                     Id = r.Id,
                     MovieId = r.MovieId,
                     UserId = r.UserId,
-                    UserName = r.User.UserName ?? "Unknown user",
+                    UserName = r.User.DisplayName ?? "Member",
                     Content = r.Content,
                     Rating = r.Rating,
                     CreatedOn = r.CreatedOn,

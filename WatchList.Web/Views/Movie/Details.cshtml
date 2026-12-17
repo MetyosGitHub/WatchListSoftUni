@@ -126,7 +126,15 @@
 
                     <div class="d-flex justify-content-between">
                         <div>
-                            <h5>@review.UserName</h5>
+                            <h5>
+                                <a asp-area=""
+                                   asp-controller="Profile"
+                                   asp-action="Details"
+                                   asp-route-id="@review.UserId"
+                                   class="text-decoration-none">
+                                    @review.UserName
+                                </a>
+                            </h5>
 
                             <small class="text-muted">
                                 @review.CreatedOn.ToString("dd.MM.yyyy")
