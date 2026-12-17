@@ -31,6 +31,17 @@
                                asp-controller="Movie"
                                asp-action="All">Movies</a>
                         </li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark"
+                                   asp-area=""
+                                   asp-controller="Watchlist"
+                                   asp-action="All">
+                                    My Watchlist
+                                </a>
+                            </li>
+                        }
                     </ul>
                     <partial name="_LoginPartial" />
                 </div>

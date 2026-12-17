@@ -47,6 +47,42 @@
 
             <p>@Model.Description</p>
 
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                @if (Model.IsInWatchlist)
+                {
+                    <form asp-controller="Watchlist"
+                          asp-action="Remove"
+                          method="post"
+                          class="d-inline">
+
+                        <input type="hidden"
+                               name="movieId"
+                               value="@Model.Id" />
+
+                        <button type="submit" class="btn btn-danger">
+                            Remove from Watchlist
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <form asp-controller="Watchlist"
+                          asp-action="Add"
+                          method="post"
+                          class="d-inline">
+
+                        <input type="hidden"
+                               name="movieId"
+                               value="@Model.Id" />
+
+                        <button type="submit" class="btn btn-success">
+                            Add to Watchlist
+                        </button>
+                    </form>
+                }
+            }
+
             <a asp-controller="Movie"
                asp-action="All"
                class="btn btn-secondary">

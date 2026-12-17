@@ -1,0 +1,106 @@
+﻿@model IEnumerable<WatchList.Web.ViewModels.Watchlist.WatchlistItemViewModel>
+
+@{
+    ViewData["Title"] = "My Watchlist";
+}
+
+<h1 class="text-center mb-4">@ViewData["Title"]</h1>
+
+@if (!Model.Any())
+{
+    <div class="text-center mt-5">
+        <h4>Your watchlist is empty.</h4>
+        <p>Browse movies and add them to your watchlist.</p>
+
+        <a asp-controller="Movie" asp-action="All"
+           class="btn btn-primary">
+            Browse Movies
+        </a>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var movie in Model)
+        {
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm">
+
+                    <img src="@movie.ImageUrl"
+                         alt="@movie.Title"
+                         class="card-img-top"
+                         style="height: 350px; object-fit: cover;" />
+
+                    <div class="card-body">
+                        <h5 class="card-title">@movie.Title</h5>
+
+                        <p class="text-muted">@movie.ReleaseYear</p>
+
+                        @if (movie.AverageRating.HasValue)
+                        {
+                            <p>⭐ @movie.AverageRating.Value.ToString("F1") / 10</p>
+                        }
+                        else
+                        {
+                            <p class="text-muted">Not rated yet</p>
+                        }
+
+                        @if (movie.IsWatched)
+                        {
+                            <span class="badge bg-success">Watched</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Not watched</span>
+                        }
+
+                    <p class="text-muted mt-2">
+                        Added on: @movie.AddedOn.ToString("dd.MM.yyyy")
+                    </p>
+                </div>
+
+                <div class="card-footer bg-transparent border-0">
+
+                    <a asp-controller="Movie"
+                       asp-action="Details"
+                       asp-route-id="@movie.MovieId"
+                       class="btn btn-primary w-100 mb-2">
+                        Details
+                    </a>
+
+                    <form asp-controller="Watchlist"
+                          asp-action="ToggleWatched"
+                          method="post">
+
+                        <input type="hidden"
+                               name="movieId"
+                               value="@movie.MovieId" />
+
+                        <button type="submit"
+                                class="btn btn-outline-success w-100 mb-2">
+                            @(movie.IsWatched
+                                                    ? "Mark as unwatched"
+                                                    : "Mark as watched")
+                    </button>
+                </form>
+
+                        <form asp-controller="Watchlist"
+                              asp-action="Remove"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="movieId"
+                                   value="@movie.MovieId" />
+
+                            <button type="submit"
+                                    class="btn btn-outline-danger w-100">
+                                Remove
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
