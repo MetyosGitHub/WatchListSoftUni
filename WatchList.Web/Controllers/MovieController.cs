@@ -10,15 +10,18 @@ namespace WatchList.Web.Controllers
     {
         private readonly IMovieService movieService;
         private readonly IWatchlistService watchlistService;
+        private readonly IReviewService reviewService;
         private readonly UserManager<ApplicationUser> userManager;
 
         public MovieController(
             IMovieService movieService,
             IWatchlistService watchlistService,
+            IReviewService reviewService,
             UserManager<ApplicationUser> userManager)
         {
             this.movieService = movieService;
             this.watchlistService = watchlistService;
+            this.reviewService = reviewService;
             this.userManager = userManager;
         }
 
@@ -42,12 +45,17 @@ namespace WatchList.Web.Controllers
                 return NotFound();
             }
 
+            movie.Reviews = await reviewService.GetByMovieIdAsync(id);
+
             string? userId = userManager.GetUserId(User);
 
             if (userId != null)
             {
                 movie.IsInWatchlist = await watchlistService
                     .IsInWatchlistAsync(userId, id);
+
+                movie.HasReviewed = await reviewService
+                    .HasReviewedAsync(userId, id);
             }
 
             return View(movie);

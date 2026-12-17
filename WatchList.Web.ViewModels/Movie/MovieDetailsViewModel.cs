@@ -1,4 +1,6 @@
-﻿namespace WatchList.Web.ViewModels.Movie
+﻿using WatchList.Web.ViewModels.Review;
+
+namespace WatchList.Web.ViewModels.Movie
 {
     public class MovieDetailsViewModel
     {
@@ -24,5 +26,9 @@
         public int ReviewsCount { get; set; }
 
         public bool IsInWatchlist { get; set; }
+        public IEnumerable<ReviewViewModel> Reviews { get; set; }
+            = new List<ReviewViewModel>();
+
+        public bool HasReviewed { get; set; }
     }
 }
