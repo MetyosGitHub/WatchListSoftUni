@@ -14,11 +14,48 @@ namespace WatchList.Services.Implementations
             this.dbContext = dbContext;
         }
 
-        public async Task<IEnumerable<MovieAllViewModel>> GetAllAsync()
+        public async Task<IEnumerable<MovieAllViewModel>> GetAllAsync(
+             string? searchTerm = null,
+             int? genreId = null,
+             string sorting = "Title")
         {
-            return await dbContext.Movies
+            var query = dbContext.Movies
                 .AsNoTracking()
-                .OrderBy(m => m.Title)
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                searchTerm = searchTerm.Trim();
+
+                query = query.Where(m =>
+                    m.Title.Contains(searchTerm));
+            }
+
+            if (genreId.HasValue)
+            {
+                query = query.Where(m =>
+                    m.MovieGenres.Any(mg => mg.GenreId == genreId.Value));
+            }
+
+            query = sorting switch
+            {
+                "Newest" => query
+                    .OrderByDescending(m => m.ReleaseYear)
+                    .ThenBy(m => m.Title),
+
+                "Oldest" => query
+                    .OrderBy(m => m.ReleaseYear)
+                    .ThenBy(m => m.Title),
+
+                "Rating" => query
+                    .OrderByDescending(m =>
+                        m.Reviews.Average(r => (double?)r.Rating))
+                    .ThenBy(m => m.Title),
+
+                _ => query.OrderBy(m => m.Title)
+            };
+
+            return await query
                 .Select(m => new MovieAllViewModel
                 {
                     Id = m.Id,
@@ -58,6 +95,18 @@ namespace WatchList.Services.Implementations
                     ReviewsCount = m.Reviews.Count()
                 })
                 .FirstOrDefaultAsync();
+        }
+        public async Task<IEnumerable<GenreViewModel>> GetGenresAsync()
+        {
+            return await dbContext.Genres
+                .AsNoTracking()
+                .OrderBy(g => g.Name)
+                .Select(g => new GenreViewModel
+                {
+                    Id = g.Id,
+                    Name = g.Name
+                })
+                .ToListAsync();
         }
     }
 }

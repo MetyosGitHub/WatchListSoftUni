@@ -1,13 +1,80 @@
-﻿@model IEnumerable<WatchList.Web.ViewModels.Movie.MovieAllViewModel>
+﻿@model WatchList.Web.ViewModels.Movie.MovieQueryViewModel
 
 @{
     ViewData["Title"] = "All Movies";
 }
+<form asp-controller="Movie"
+      asp-action="All"
+      method="get"
+      class="row g-3 mb-4 align-items-end">
 
+    <div class="col-md-4">
+        <label asp-for="SearchTerm" class="form-label">
+            Search
+        </label>
+
+        <input asp-for="SearchTerm"
+               class="form-control"
+               placeholder="Search by movie title..." />
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="GenreId" class="form-label">
+            Genre
+        </label>
+
+        <select asp-for="GenreId" class="form-select">
+            <option value="">All genres</option>
+
+            @foreach (var genre in Model.Genres)
+            {
+                <option value="@genre.Id">@genre.Name</option>
+            }
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="Sorting" class="form-label">
+            Sort by
+        </label>
+
+        <select asp-for="Sorting" class="form-select">
+            <option value="Title">Title (A-Z)</option>
+            <option value="Newest">Newest first</option>
+            <option value="Oldest">Oldest first</option>
+            <option value="Rating">Highest rated</option>
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">
+            Apply Filters
+        </button>
+    </div>
+
+    <div class="col-12">
+        <a asp-controller="Movie"
+           asp-action="All"
+           class="btn btn-outline-secondary btn-sm">
+            Clear Filters
+        </a>
+    </div>
+</form>
+
+<p class="text-muted">
+    Movies found: @Model.Movies.Count()
+</p>
+
+@if (!Model.Movies.Any())
+{
+    <div class="alert alert-info text-center">
+        No movies match your search.
+    </div>
+}
 <h1 class="text-center mb-4">@ViewData["Title"]</h1>
 
 <div class="row g-4">
-    @foreach (var movie in Model)
+    @foreach (var movie in Model.Movies)
     {
         <div class="col-sm-6 col-md-4 col-lg-3">
             <div class="card h-100 shadow-sm">
