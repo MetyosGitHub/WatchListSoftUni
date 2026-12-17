@@ -21,5 +21,19 @@ namespace WatchList.Web.Controllers
 
             return View(movies);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Details(int id)
+        {
+            MovieDetailsViewModel? movie =
+                await movieService.GetDetailsAsync(id);
+
+            if (movie == null)
+            {
+                return NotFound();
+            }
+
+            return View(movie);
+        }
     }
 }
