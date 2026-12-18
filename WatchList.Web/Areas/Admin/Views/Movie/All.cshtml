@@ -1,0 +1,87 @@
+﻿@model IEnumerable<WatchList.Web.ViewModels.Admin.Movie.AdminMovieViewModel>
+
+@{
+    ViewData["Title"] = "Manage Movies";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Manage Movies</h1>
+
+    <a asp-action="Add" class="btn btn-success">
+        Add Movie
+    </a>
+</div>
+
+<p>Total movies: @Model.Count()</p>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Poster</th>
+                <th>Title</th>
+                <th>Year</th>
+                <th>Director</th>
+                <th>Reviews</th>
+                <th>Watchlists</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var movie in Model)
+            {
+                <tr>
+                    <td>
+                        <img src="@movie.ImageUrl"
+                             alt="@movie.Title"
+                             style="width: 60px; height: 90px; object-fit: cover;"
+                             class="rounded" />
+                    </td>
+
+                    <td>@movie.Title</td>
+                    <td>@movie.ReleaseYear</td>
+                    <td>@movie.Director</td>
+                    <td>@movie.ReviewsCount</td>
+                    <td>@movie.WatchlistCount</td>
+
+                    <td>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a asp-area=""
+                               asp-controller="Movie"
+                               asp-action="Details"
+                               asp-route-id="@movie.Id"
+                               class="btn btn-info btn-sm">
+                                Details
+                            </a>
+
+                            <a asp-action="Edit"
+                               asp-route-id="@movie.Id"
+                               class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            <form asp-action="Delete"
+                                  asp-route-id="@movie.Id"
+                                  method="post"
+                                  onsubmit="return confirm('Are you sure? All related reviews and watchlist entries will also be deleted.');">
+
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<a asp-area="Admin"
+   asp-controller="Home"
+   asp-action="Index"
+   class="btn btn-secondary">
+    Back to Dashboard
+</a>

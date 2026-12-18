@@ -1,0 +1,33 @@
+﻿@model WatchList.Web.ViewModels.Admin.Movie.MovieFormViewModel
+
+@{
+    ViewData["Title"] = "Edit Movie";
+}
+
+<h1>Edit Movie</h1>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <form asp-action="Edit"
+              asp-route-id="@ViewContext.RouteData.Values["id"]"
+              method="post">
+
+            <partial name="_MovieFormPartial" model="Model" />
+
+            <button type="submit" class="btn btn-warning">
+                Save Changes
+            </button>
+
+            <a asp-action="All" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
