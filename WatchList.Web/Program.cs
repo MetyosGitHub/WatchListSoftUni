@@ -4,12 +4,13 @@ using Microsoft.AspNetCore.Identity;
 using WatchList.Data.Models;
 using WatchList.Services.Interfaces;
 using WatchList.Services.Implementations;
+using WatchList.Web.Infrastructure.Extensions;
 
 namespace WatchList.Web;
 
 public class Program
 {
-    public static void Main(string[] args)
+    public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
 
@@ -42,6 +43,7 @@ public class Program
         builder.Services.AddScoped<IProfileService, ProfileService>();
 
         var app = builder.Build();
+        await app.SeedRolesAsync();
 
         // Configure the HTTP request pipeline.
         if (!app.Environment.IsDevelopment())
@@ -66,6 +68,6 @@ public class Program
 
         app.MapRazorPages();
 
-        app.Run();
+        await app.RunAsync();
     }
 }

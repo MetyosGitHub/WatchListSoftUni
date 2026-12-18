@@ -20,6 +20,7 @@ using Microsoft.Extensions.Logging;
 using WatchList.Data.Models;
 using static WatchList.Common.EntityValidationConstants.ApplicationUser;
 using Microsoft.EntityFrameworkCore;
+using static WatchList.Common.RoleConstants;
 
 namespace WatchList.Web.Areas.Identity.Pages.Account;
 
@@ -144,6 +145,20 @@ public class RegisterModel : PageModel
 
             if (result.Succeeded)
             {
+                var roleResult = await _userManager.AddToRoleAsync(
+                    user, UserRoleName);
+
+                if (!roleResult.Succeeded)
+                {
+                    await _userManager.DeleteAsync(user);
+
+                    foreach (var error in roleResult.Errors)
+                    {
+                        ModelState.AddModelError(string.Empty, error.Description);
+                    }
+
+                    return Page();
+                }
                 _logger.LogInformation("User created a new account with password.");
 
                 var userId = await _userManager.GetUserIdAsync(user);
