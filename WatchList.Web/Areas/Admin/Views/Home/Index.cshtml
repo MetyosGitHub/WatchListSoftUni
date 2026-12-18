@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container mt-4">
+    <h1>Admin Dashboard</h1>
+
+    <p>Welcome to the WatchList administration panel.</p>
+
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h4>Movie Management</h4>
+                    <p>Add, edit and delete movies.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h4>Review Moderation</h4>
+                    <p>Manage inappropriate movie reviews.</p>
+
+                    <a asp-area=""
+                       asp-controller="Movie"
+                       asp-action="All"
+                       class="btn btn-primary">
+                        Browse Movies
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
