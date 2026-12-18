@@ -2,21 +2,29 @@ using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using WatchList.Web.Models;
 using Microsoft.AspNetCore.Authorization;
+using WatchList.Services.Interfaces;
 
 namespace WatchList.Web.Controllers;
 
 public class HomeController : Controller
 {
     private readonly ILogger<HomeController> _logger;
+    private readonly IMovieService movieService;
 
-    public HomeController(ILogger<HomeController> logger)
+    public HomeController(
+        ILogger<HomeController> logger,
+        IMovieService movieService)
     {
         _logger = logger;
+        this.movieService = movieService;
     }
 
-    public IActionResult Index()
+    [HttpGet]
+    public async Task<IActionResult> Index()
     {
-        return View();
+        var movies = await movieService.GetTopMoviesAsync();
+
+        return View(movies);
     }
 
     public IActionResult Privacy()
@@ -38,7 +46,7 @@ public class HomeController : Controller
     [ResponseCache(Duration = 0,
         Location = ResponseCacheLocation.None,
         NoStore = true)]
-    public IActionResult StatusCode(int code)
+    public IActionResult HandleStatusCode(int code)
     {
         Response.StatusCode = code;
 

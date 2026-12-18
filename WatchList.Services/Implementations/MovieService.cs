@@ -122,5 +122,30 @@ namespace WatchList.Services.Implementations
                 })
                 .ToListAsync();
         }
+        public async Task<IEnumerable<MovieAllViewModel>> GetTopMoviesAsync()
+        {
+            return await dbContext.Movies
+                .AsNoTracking()
+                .Where(m => m.Reviews.Any())
+                .OrderByDescending(m => m.Reviews.Average(r => (double)r.Rating))
+                .ThenByDescending(m => m.Reviews.Count())
+                .ThenBy(m => m.Title)
+                .Take(10)
+                .Select(m => new MovieAllViewModel
+                {
+                    Id = m.Id,
+                    Title = m.Title,
+                    ReleaseYear = m.ReleaseYear,
+                    Duration = m.Duration,
+                    ImageUrl = m.ImageUrl,
+                    Director = m.Director.Name,
+                    Genres = m.MovieGenres
+                        .Select(mg => mg.Genre.Name)
+                        .ToList(),
+                    AverageRating = m.Reviews.Average(r => (double?)r.Rating),
+                    ReviewsCount = m.Reviews.Count()
+                })
+                .ToListAsync();
+        }
     }
 }

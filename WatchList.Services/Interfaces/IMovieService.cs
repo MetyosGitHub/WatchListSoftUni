@@ -15,5 +15,7 @@ namespace WatchList.Services.Interfaces
         Task<MovieDetailsViewModel?> GetDetailsAsync(int id);
 
         Task<IEnumerable<GenreViewModel>> GetGenresAsync();
+
+        Task<IEnumerable<MovieAllViewModel>> GetTopMoviesAsync();
     }
 }

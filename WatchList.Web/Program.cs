@@ -54,7 +54,7 @@ public class Program
         }
 
         app.UseStatusCodePagesWithReExecute(
-            "/Home/StatusCode",
+            "/Home/HandleStatusCode",
             "?code={0}");
 
         app.UseHttpsRedirection();

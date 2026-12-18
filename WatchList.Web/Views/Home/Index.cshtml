@@ -1,8 +1,92 @@
-﻿@{
+﻿@model IEnumerable<WatchList.Web.ViewModels.Movie.MovieAllViewModel>
+
+@{
     ViewData["Title"] = "Home";
+    int rank = 1;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Watchlist</h1>
-    
-</div>
+<section class="text-center py-5 mb-4">
+    <h1 class="display-3 fw-bold">WatchList</h1>
+
+    <p class="lead">
+        Discover movies. Build your watchlist. Share your opinions.
+    </p>
+
+    <p class="text-muted">
+        Explore your next favorite movie and connect
+        with other movie enthusiasts.
+    </p>
+
+    <a asp-controller="Movie"
+       asp-action="All"
+       class="btn btn-primary btn-lg">
+        Browse Movies
+    </a>
+</section>
+
+<section class="mb-5">
+    <h2 class="mb-4">Top 10 Movies</h2>
+
+    <p class="text-muted">
+        The highest-rated movies by the WatchList community.
+    </p>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No rated movies yet. Be the first to write a review!
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var movie in Model)
+            {
+                <div class="col-6 col-md-4 col-lg-3 col-xl">
+                    <div class="card h-100 position-relative">
+
+                        <span class="badge bg-warning text-dark
+                                             position-absolute top-0 start-0 m-2 fs-5">
+                            #@(rank++)
+                        </span>
+
+                        <img src="@movie.ImageUrl"
+                             class="card-img-top"
+                             alt="@movie.Title"
+                             style="aspect-ratio: 2 / 3; object-fit: cover;" />
+
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">
+                                @movie.Title
+                            </h5>
+
+                            <p class="text-muted mb-2">
+                                @movie.ReleaseYear
+                            </p>
+
+                            <p class="fw-bold mb-1">
+                                ⭐ @movie.AverageRating?.ToString("F1") / 10
+                            </p>
+
+                            <p class="text-muted small">
+                                Reviews: @movie.ReviewsCount
+                            </p>
+
+                            <a asp-controller="Movie"
+                               asp-action="Details"
+                               asp-route-id="@movie.Id"
+                               class="btn btn-outline-primary mt-auto">
+                                Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                @if ((rank - 1) % 5 == 0)
+                {
+                    <div class="w-100 d-none d-xl-block"></div>
+                }
+            }
+        </div>
+    }
+</section>
