@@ -14,10 +14,13 @@ namespace WatchList.Services.Implementations
             this.dbContext = dbContext;
         }
 
-        public async Task<IEnumerable<MovieAllViewModel>> GetAllAsync(
-             string? searchTerm = null,
-             int? genreId = null,
-             string sorting = "Title")
+        public async Task<(IEnumerable<MovieAllViewModel> Movies, int TotalMovies)>
+             GetAllAsync(
+                string? searchTerm = null,
+                int? genreId = null,
+                string sorting = "Title",
+                int currentPage = 1,
+                int moviesPerPage = 12)
         {
             var query = dbContext.Movies
                 .AsNoTracking()
@@ -55,7 +58,17 @@ namespace WatchList.Services.Implementations
                 _ => query.OrderBy(m => m.Title)
             };
 
-            return await query
+            int totalMovies = await query.CountAsync();
+
+            int totalPages = (int)Math.Ceiling(
+                (double)totalMovies / moviesPerPage);
+
+            currentPage = Math.Clamp(
+                currentPage, 1, Math.Max(1, totalPages));
+
+            var movies = await query
+                .Skip((currentPage - 1) * moviesPerPage)
+                .Take(moviesPerPage)
                 .Select(m => new MovieAllViewModel
                 {
                     Id = m.Id,
@@ -72,6 +85,7 @@ namespace WatchList.Services.Implementations
                     ReviewsCount = m.Reviews.Count()
                 })
                 .ToListAsync();
+            return (movies, totalMovies);
         }
         public async Task<MovieDetailsViewModel?> GetDetailsAsync(int id)
         {

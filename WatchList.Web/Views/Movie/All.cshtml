@@ -62,7 +62,7 @@
 </form>
 
 <p class="text-muted">
-    Movies found: @Model.Movies.Count()
+    Movies found: @Model.TotalMovies
 </p>
 
 @if (!Model.Movies.Any())
@@ -123,3 +123,47 @@
         </div>
     }
 </div>
+@if (Model.TotalPages > 1)
+{
+    <nav aria-label="Movie catalog pages" class="mt-4">
+        <ul class="pagination justify-content-center">
+
+            <li class="page-item @(Model.CurrentPage == 1 ? "disabled" : "")">
+                <a class="page-link"
+                   asp-action="All"
+                   asp-route-CurrentPage="@(Model.CurrentPage - 1)"
+                   asp-route-SearchTerm="@Model.SearchTerm"
+                   asp-route-GenreId="@Model.GenreId"
+                   asp-route-Sorting="@Model.Sorting">
+                    Previous
+                </a>
+            </li>
+
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                    <a class="page-link"
+                       asp-action="All"
+                       asp-route-CurrentPage="@i"
+                       asp-route-SearchTerm="@Model.SearchTerm"
+                       asp-route-GenreId="@Model.GenreId"
+                       asp-route-Sorting="@Model.Sorting">
+                        @i
+                    </a>
+                </li>
+            }
+
+            <li class="page-item @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")">
+                <a class="page-link"
+                   asp-action="All"
+                   asp-route-CurrentPage="@(Model.CurrentPage + 1)"
+                   asp-route-SearchTerm="@Model.SearchTerm"
+                   asp-route-GenreId="@Model.GenreId"
+                   asp-route-Sorting="@Model.Sorting">
+                    Next
+                </a>
+            </li>
+
+        </ul>
+    </nav>
+}

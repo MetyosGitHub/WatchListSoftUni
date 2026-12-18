@@ -13,5 +13,13 @@
 
         public IEnumerable<MovieAllViewModel> Movies { get; set; }
             = new List<MovieAllViewModel>();
+        public int CurrentPage { get; set; } = 1;
+
+        public int MoviesPerPage { get; } = 12;
+
+        public int TotalMovies { get; set; }
+
+        public int TotalPages =>
+            (int)Math.Ceiling((double)TotalMovies / MoviesPerPage);
     }
 }

@@ -26,12 +26,23 @@ namespace WatchList.Web.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> All([FromQuery] MovieQueryViewModel query)            
+        public async Task<IActionResult> All(
+            [FromQuery] MovieQueryViewModel query)
         {
-            query.Movies = await movieService.GetAllAsync(
+            var result = await movieService.GetAllAsync(
                 query.SearchTerm,
                 query.GenreId,
-                query.Sorting);
+                query.Sorting,
+                query.CurrentPage,
+                query.MoviesPerPage);
+
+            query.Movies = result.Movies;
+            query.TotalMovies = result.TotalMovies;
+
+            query.CurrentPage = Math.Clamp(
+                query.CurrentPage,
+                1,
+                Math.Max(1, query.TotalPages));
 
             query.Genres = await movieService.GetGenresAsync();
 
