@@ -15,15 +15,15 @@
 <p>Total movies: @Model.Count()</p>
 
 <div class="table-responsive">
-    <table class="table table-striped align-middle">
+    <table class="table table-striped align-middle admin-movies-table">
         <thead>
             <tr>
                 <th>Poster</th>
                 <th>Title</th>
-                <th>Year</th>
-                <th>Director</th>
-                <th>Reviews</th>
-                <th>Watchlists</th>
+                <th class="d-none d-md-table-cell">Year</th>
+                <th class="d-none d-lg-table-cell">Director</th>
+                <th class="d-none d-lg-table-cell">Reviews</th>
+                <th class="d-none d-lg-table-cell">Watchlists</th>
                 <th>Actions</th>
             </tr>
         </thead>
@@ -35,18 +35,29 @@
                     <td>
                         <img src="@movie.ImageUrl"
                              alt="@movie.Title"
-                             style="width: 60px; height: 90px; object-fit: cover;"
-                             class="rounded" />
+                             class="rounded admin-movie-poster" />
                     </td>
 
                     <td>@movie.Title</td>
-                    <td>@movie.ReleaseYear</td>
-                    <td>@movie.Director</td>
-                    <td>@movie.ReviewsCount</td>
-                    <td>@movie.WatchlistCount</td>
+
+                    <td class="d-none d-md-table-cell">
+                        @movie.ReleaseYear
+                    </td>
+
+                    <td class="d-none d-lg-table-cell">
+                        @movie.Director
+                    </td>
+
+                    <td class="d-none d-lg-table-cell">
+                        @movie.ReviewsCount
+                    </td>
+
+                    <td class="d-none d-lg-table-cell">
+                        @movie.WatchlistCount
+                    </td>
 
                     <td>
-                        <div class="d-flex flex-wrap gap-2">
+                        <div class="d-flex flex-wrap gap-2 admin-movie-actions">
                             <a asp-area=""
                                asp-controller="Movie"
                                asp-action="Details"
