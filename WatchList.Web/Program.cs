@@ -41,6 +41,7 @@ public class Program
         builder.Services.AddScoped<IWatchlistService, WatchlistService>();
         builder.Services.AddScoped<IReviewService, ReviewService>();
         builder.Services.AddScoped<IProfileService, ProfileService>();
+        builder.Services.AddScoped<IAdminMovieService, AdminMovieService>();
 
         var app = builder.Build();
         await app.SeedRolesAsync();
