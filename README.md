@@ -47,27 +47,27 @@ The application combines a movie catalog, a personal movie tracking system, a co
 
 ### Home Page
 
-![Home Page](docs/screenshots/homepage.png)
+![Home Page](WatchList.Web/docs/screenshots/homepage.png)
 
 ### Movie Catalog
 
-![Movie Catalog](docs/screenshots/moviespage.png)
+![Movie Catalog](WatchList.Web/docs/screenshots/moviespage.png)
 
 ### Movie Details
 
-![Movie Details](docs/screenshots/moviedetails.png)
+![Movie Details](WatchList.Web/docs/screenshots/moviedetails.png)
 
 ### Personal Watchlist
 
-![Personal Watchlist](docs/screenshots/watchlistpage.png)
+![Personal Watchlist](WatchList.Web/docs/screenshots/watchlistpage.png)
 
 ### User Profile
 
-![User Profile](docs/screenshots/myprofilepage.png)
+![User Profile](WatchList.Web/docs/screenshots/myprofilepage.png)
 
 ### Administration Panel
 
-![Administration Panel](docs/screenshots/adminmanagepage.png)
+![Administration Panel](WatchList.Web/docs/screenshots/adminmanagepage.png)
 
 ## Technologies Used
 
