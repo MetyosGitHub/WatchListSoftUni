@@ -2,6 +2,8 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using WatchList.Data.Models;
+using MovieConstants = WatchList.Common.EntityValidationConstants.Movie;
+using ReviewConstants = WatchList.Common.EntityValidationConstants.Review;
 
 namespace WatchList.Data
 {
@@ -61,7 +63,25 @@ namespace WatchList.Data
                 .HasIndex(u => u.DisplayName)
                 .IsUnique()
                 .HasFilter("[DisplayName] IS NOT NULL");
+            modelBuilder.Entity<Models.Movie>()
+                .ToTable(t =>
+                {
+                    t.HasCheckConstraint(
+                        "CK_Movies_Duration",
+                         $"[Duration] BETWEEN {MovieConstants.DurationMinValue} AND {MovieConstants.DurationMaxValue}");
 
+                     t.HasCheckConstraint(
+                         "CK_Movies_ReleaseYear",
+                         "[ReleaseYear] BETWEEN 1888 AND 2100");
+                });
+
+            modelBuilder.Entity<Models.Review>()
+                .ToTable(t =>
+                {
+                    t.HasCheckConstraint(
+                        "CK_Reviews_Rating",
+                        $"[Rating] BETWEEN {ReviewConstants.RatingMinValue} AND {ReviewConstants.RatingMaxValue}");
+                });
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(WatchListDbContext).Assembly);
         }
     }

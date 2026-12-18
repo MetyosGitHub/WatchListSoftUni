@@ -393,7 +393,12 @@ namespace WatchList.Data.Migrations
 
                     b.HasIndex("DirectorId");
 
-                    b.ToTable("Movies");
+                    b.ToTable("Movies", t =>
+                        {
+                            t.HasCheckConstraint("CK_Movies_Duration", "[Duration] BETWEEN 1 AND 1000");
+
+                            t.HasCheckConstraint("CK_Movies_ReleaseYear", "[ReleaseYear] BETWEEN 1888 AND 2100");
+                        });
 
                     b.HasData(
                         new
@@ -776,7 +781,10 @@ namespace WatchList.Data.Migrations
                     b.HasIndex("UserId", "MovieId")
                         .IsUnique();
 
-                    b.ToTable("Reviews");
+                    b.ToTable("Reviews", t =>
+                        {
+                            t.HasCheckConstraint("CK_Reviews_Rating", "[Rating] BETWEEN 1 AND 10");
+                        });
                 });
 
             modelBuilder.Entity("WatchList.Data.Models.WatchlistItem", b =>
